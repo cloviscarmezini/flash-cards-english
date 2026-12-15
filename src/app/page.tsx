@@ -6,9 +6,6 @@ export default function Home() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white shadow-sm">
-              EN
-            </div>
             <div>
               <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
                 English Flashcards
@@ -26,7 +23,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-        Desafio MBA — English Flashcards &bull; Next.js + Tailwind CSS
+        English Flashcards &bull; Turma OnzãoJunior
       </footer>
     </div>
   );
