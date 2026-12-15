@@ -11,6 +11,9 @@ interface FlashcardFocusModalProps {
   theme: PostItTheme;
   currentIndex: number;
   totalCards: number;
+  wordPlayCount: number;
+  speechRate: number;
+  onWordPlay: () => void;
   onClose: () => void;
   onNext: () => void;
 }
@@ -20,6 +23,9 @@ export function FlashcardFocusModal({
   theme,
   currentIndex,
   totalCards,
+  wordPlayCount,
+  speechRate,
+  onWordPlay,
   onClose,
   onNext,
 }: FlashcardFocusModalProps) {
@@ -104,12 +110,23 @@ export function FlashcardFocusModal({
           >
             {card.word}
           </h2>
-          <SpeakButton
-            text={card.word}
-            label={`Ouvir pronúncia de ${card.word}`}
-            theme={theme}
-            size="md"
-          />
+          <div className="flex items-center gap-2">
+            <span
+              title="Repetições da palavra"
+              aria-label={`Repetições da palavra ${card.word}: ${wordPlayCount}`}
+              className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${theme.badgeBg} ${theme.badgeText}`}
+            >
+              {wordPlayCount}x
+            </span>
+            <SpeakButton
+              text={card.word}
+              label={`Ouvir pronúncia de ${card.word}`}
+              theme={theme}
+              rate={speechRate}
+              size="md"
+              onPlay={onWordPlay}
+            />
+          </div>
         </div>
 
         <div className="mb-6">
@@ -136,6 +153,7 @@ export function FlashcardFocusModal({
               text={card.useCase}
               label={`Ouvir exemplo de ${card.word}`}
               theme={theme}
+              rate={speechRate}
               size="md"
             />
           </div>

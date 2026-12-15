@@ -8,20 +8,26 @@ interface SpeakButtonProps {
   text: string;
   label: string;
   theme: PostItTheme;
+  rate?: number;
   size?: "sm" | "md";
+  onPlay?: () => void;
 }
 
 export function SpeakButton({
   text,
   label,
   theme,
+  rate = 1,
   size = "sm",
+  onPlay,
 }: SpeakButtonProps) {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   const handleSpeak = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
+    onPlay?.();
     speakEnglish(text, {
+      rate,
       onStart: () => setIsSpeaking(true),
       onEnd: () => setIsSpeaking(false),
     });

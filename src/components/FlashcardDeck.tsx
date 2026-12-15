@@ -3,9 +3,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { Flashcard } from "@/types/flashcard";
 import { POST_IT_THEMES, shuffleThemeIndices } from "@/lib/postitThemes";
+import { loadFlashcardCache, saveFlashcardCache } from "@/lib/cache";
 import { FlashcardItem } from "./FlashcardItem";
 import { FlashcardFocusModal } from "./FlashcardFocusModal";
 import { NewWordsModal } from "./NewWordsModal";
+
+const SPEECH_RATES = [
+  { label: "0.75x", value: 0.75 },
+  { label: "1x", value: 1 },
+  { label: "1.25x", value: 1.25 },
+] as const;
 
 async function fetchWords(): Promise<Flashcard[]> {
   const response = await fetch("/api/words", { cache: "no-store" });
@@ -21,6 +28,10 @@ export function FlashcardDeck() {
   const [error, setError] = useState<string | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [visitedIndices, setVisitedIndices] = useState<Set<number>>(new Set());
+  const [wordPlayCounts, setWordPlayCounts] = useState<Record<number, number>>(
+    {}
+  );
+  const [speechRate, setSpeechRate] = useState<number>(1);
   const [showNewWordsModal, setShowNewWordsModal] = useState<boolean>(false);
   const [themeOrder, setThemeOrder] = useState<number[]>([0, 1, 2, 3, 4]);
 
@@ -32,9 +43,18 @@ export function FlashcardDeck() {
 
     try {
       const data = await fetchWords();
+      const nextOrder = shuffleThemeIndices(themeOrder);
       setCards(data);
       setVisitedIndices(new Set());
-      setThemeOrder((prev) => shuffleThemeIndices(prev));
+      setWordPlayCounts({});
+      setThemeOrder(nextOrder);
+      saveFlashcardCache({
+        cards: data,
+        themeOrder: nextOrder,
+        visitedIndices: [],
+        wordPlayCounts: {},
+        speechRate,
+      });
     } catch (err) {
       setError(
         err instanceof Error
@@ -44,16 +64,41 @@ export function FlashcardDeck() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [speechRate, themeOrder]);
 
   useEffect(() => {
+    const cached = loadFlashcardCache();
+    if (cached) {
+      queueMicrotask(() => {
+        setCards(cached.cards);
+        setThemeOrder(cached.themeOrder);
+        setVisitedIndices(new Set(cached.visitedIndices));
+        setWordPlayCounts(cached.wordPlayCounts);
+        if (cached.speechRate) {
+          setSpeechRate(cached.speechRate);
+        }
+        setIsLoading(false);
+      });
+      return;
+    }
+
     let cancelled = false;
 
     fetchWords()
       .then((data) => {
         if (!cancelled) {
+          const initialOrder = [0, 1, 2, 3, 4];
           setCards(data);
           setVisitedIndices(new Set());
+          setWordPlayCounts({});
+          setThemeOrder(initialOrder);
+          saveFlashcardCache({
+            cards: data,
+            themeOrder: initialOrder,
+            visitedIndices: [],
+            wordPlayCounts: {},
+            speechRate: 1,
+          });
         }
       })
       .catch((err) => {
@@ -75,6 +120,25 @@ export function FlashcardDeck() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (cards.length > 0 && !isLoading) {
+      saveFlashcardCache({
+        cards,
+        themeOrder,
+        visitedIndices: Array.from(visitedIndices),
+        wordPlayCounts,
+        speechRate,
+      });
+    }
+  }, [cards, themeOrder, visitedIndices, wordPlayCounts, speechRate, isLoading]);
+
+  const handleWordPlay = (index: number) => {
+    setWordPlayCounts((prev) => ({
+      ...prev,
+      [index]: (prev[index] ?? 0) + 1,
+    }));
+  };
 
   const handleSelectCard = (index: number) => {
     if (isLoading) return;
@@ -145,28 +209,59 @@ export function FlashcardDeck() {
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={loadWords}
-          disabled={isLoading}
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
-            aria-hidden="true"
+        <div className="flex flex-wrap items-center gap-3">
+          <div
+            className="inline-flex items-center rounded-xl border border-slate-200 bg-white p-1 shadow-sm"
+            role="group"
+            aria-label="Velocidade da fala"
           >
-            <polyline points="23 4 23 10 17 10" />
-            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
-          </svg>
-          <span>{isLoading ? "Carregando..." : "Novas palavras"}</span>
-        </button>
+            <span className="px-2 text-xs font-medium text-slate-500">
+              Velocidade:
+            </span>
+            {SPEECH_RATES.map((option) => {
+              const active = speechRate === option.value;
+              return (
+                <button
+                  key={option.label}
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => setSpeechRate(option.value)}
+                  aria-pressed={active}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                    active
+                      ? "bg-indigo-600 text-white"
+                      : "text-slate-600 hover:bg-slate-100"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={loadWords}
+            disabled={isLoading}
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
+              aria-hidden="true"
+            >
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+            <span>{isLoading ? "Carregando..." : "Novas palavras"}</span>
+          </button>
+        </div>
       </div>
 
       {/* Error state */}
@@ -223,9 +318,12 @@ export function FlashcardDeck() {
               index={index}
               theme={getThemeForIndex(index)}
               isVisited={visitedIndices.has(index)}
+              wordPlayCount={wordPlayCounts[index] ?? 0}
+              speechRate={speechRate}
               disabled={isLoading}
               onSelect={() => handleSelectCard(index)}
               onUnvisit={() => handleUnvisitCard(index)}
+              onWordPlay={() => handleWordPlay(index)}
             />
           ))}
         </div>
@@ -238,6 +336,9 @@ export function FlashcardDeck() {
           theme={getThemeForIndex(selectedIndex)}
           currentIndex={selectedIndex}
           totalCards={cards.length}
+          wordPlayCount={wordPlayCounts[selectedIndex] ?? 0}
+          speechRate={speechRate}
+          onWordPlay={() => handleWordPlay(selectedIndex)}
           onClose={() => setSelectedIndex(null)}
           onNext={handleNextCard}
         />

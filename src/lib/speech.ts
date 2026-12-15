@@ -1,12 +1,13 @@
 export function speakEnglish(
   text: string,
-  callbacks?: {
+  options?: {
+    rate?: number;
     onStart?: () => void;
     onEnd?: () => void;
   }
 ): void {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-    callbacks?.onEnd?.();
+    options?.onEnd?.();
     return;
   }
 
@@ -15,7 +16,7 @@ export function speakEnglish(
 
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "en-US";
-  utterance.rate = 0.95;
+  utterance.rate = options?.rate ?? 1;
 
   const voices = synth.getVoices();
   const englishVoice =
@@ -26,9 +27,9 @@ export function speakEnglish(
     utterance.voice = englishVoice;
   }
 
-  utterance.onstart = () => callbacks?.onStart?.();
-  utterance.onend = () => callbacks?.onEnd?.();
-  utterance.onerror = () => callbacks?.onEnd?.();
+  utterance.onstart = () => options?.onStart?.();
+  utterance.onend = () => options?.onEnd?.();
+  utterance.onerror = () => options?.onEnd?.();
 
   synth.speak(utterance);
 }

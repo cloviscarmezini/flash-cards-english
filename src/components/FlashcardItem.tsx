@@ -9,9 +9,12 @@ interface FlashcardItemProps {
   index: number;
   theme: PostItTheme;
   isVisited: boolean;
+  wordPlayCount: number;
+  speechRate: number;
   disabled: boolean;
   onSelect: () => void;
   onUnvisit: () => void;
+  onWordPlay: () => void;
 }
 
 export function FlashcardItem({
@@ -19,9 +22,12 @@ export function FlashcardItem({
   index,
   theme,
   isVisited,
+  wordPlayCount,
+  speechRate,
   disabled,
   onSelect,
   onUnvisit,
+  onWordPlay,
 }: FlashcardItemProps) {
   const tiltClass = isVisited
     ? "rotate-0 scale-[0.96] opacity-90"
@@ -99,11 +105,22 @@ export function FlashcardItem({
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 capitalize">
             {card.word}
           </h2>
-          <SpeakButton
-            text={card.word}
-            label={`Ouvir pronúncia de ${card.word}`}
-            theme={theme}
-          />
+          <div className="flex items-center gap-1.5">
+            <span
+              title="Repetições da palavra"
+              aria-label={`Repetições da palavra ${card.word}: ${wordPlayCount}`}
+              className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${theme.badgeBg} ${theme.badgeText}`}
+            >
+              {wordPlayCount}x
+            </span>
+            <SpeakButton
+              text={card.word}
+              label={`Ouvir pronúncia de ${card.word}`}
+              theme={theme}
+              rate={speechRate}
+              onPlay={onWordPlay}
+            />
+          </div>
         </div>
 
         <p className="mb-4 text-sm leading-relaxed text-slate-800">
@@ -122,6 +139,7 @@ export function FlashcardItem({
             text={card.useCase}
             label={`Ouvir exemplo de ${card.word}`}
             theme={theme}
+            rate={speechRate}
           />
         </div>
         <p className="text-sm italic text-slate-800">
