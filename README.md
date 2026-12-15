@@ -15,7 +15,8 @@ Consumir uma API (BFF em Node.js integrado com OpenAI) que retorna palavras em i
 - **Modo destaque**: ao selecionar um card, ele amplia e centraliza na tela com botões **Fechar** (`Esc`) e **Próximo card** (`→`).
 - **Estado "Visto / Dobrado" e "Desver"**: cards já visualizados ficam visualmente dobrados; clicar em **Desver** retorna o card à posição inicial.
 - **Modal de continuidade**: ao finalizar todos os cards carregados, pergunta se o usuário deseja buscar novas palavras na API.
-- **Cache eficiente em sessão (`localStorage`)**: ao recarregar a página, os cards já carregados vêm do cache sem nova chamada à API; o cache é renovado ao solicitar novas palavras.
+- **Banco de dados local para primeiro carregamento**: pequena amostra estática em [`src/data/seedWords.ts`](src/data/seedWords.ts) (5 palavras) usada para pré-carregar a página instantaneamente no primeiro acesso, garantindo excelente performance de LCP/FCP sem depender do cold start do BFF e sem impactar o tamanho do bundle.
+- **Cache eficiente em sessão (`localStorage`)**: ao recarregar a página, os cards já carregados vêm do cache sem nova chamada à API; o cache é renovado ao solicitar novas palavras no BFF real.
 - **Loading bloqueante**: exibe skeleton inicial e overlay bloqueando ações enquanto aguarda resposta da API.
 
 ## Stack Utilizada

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Flashcard } from "@/types/flashcard";
+import { SEED_WORDS } from "@/data/seedWords";
 import { POST_IT_THEMES, shuffleThemeIndices } from "@/lib/postitThemes";
 import { loadFlashcardCache, saveFlashcardCache } from "@/lib/cache";
 import { FlashcardItem } from "./FlashcardItem";
@@ -23,8 +24,8 @@ async function fetchWords(): Promise<Flashcard[]> {
 }
 
 export function FlashcardDeck() {
-  const [cards, setCards] = useState<Flashcard[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [cards, setCards] = useState<Flashcard[]>(SEED_WORDS);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [visitedIndices, setVisitedIndices] = useState<Set<number>>(new Set());
@@ -77,48 +78,17 @@ export function FlashcardDeck() {
         if (cached.speechRate) {
           setSpeechRate(cached.speechRate);
         }
-        setIsLoading(false);
       });
       return;
     }
 
-    let cancelled = false;
-
-    fetchWords()
-      .then((data) => {
-        if (!cancelled) {
-          const initialOrder = [0, 1, 2, 3, 4];
-          setCards(data);
-          setVisitedIndices(new Set());
-          setWordPlayCounts({});
-          setThemeOrder(initialOrder);
-          saveFlashcardCache({
-            cards: data,
-            themeOrder: initialOrder,
-            visitedIndices: [],
-            wordPlayCounts: {},
-            speechRate: 1,
-          });
-        }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setError(
-            err instanceof Error
-              ? err.message
-              : "Erro inesperado ao buscar palavras."
-          );
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setIsLoading(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
+    saveFlashcardCache({
+      cards: SEED_WORDS,
+      themeOrder: [0, 1, 2, 3, 4],
+      visitedIndices: [],
+      wordPlayCounts: {},
+      speechRate: 1,
+    });
   }, []);
 
   useEffect(() => {
