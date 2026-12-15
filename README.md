@@ -1,6 +1,6 @@
 # English Flashcards
 
-Aplicação web interativa de **flashcards em estilo Post-it** para estudo de vocabulário em inglês, desenvolvida como desafio de MBA com foco em simplicidade, boa experiência do usuário e performance em Web Vitals.
+Aplicação web interativa de **flashcards em estilo Post-it** para estudo de vocabulário em inglês, desenvolvida como trabalho de frontend de MBA com foco em simplicidade, boa experiência do usuário e performance em Web Vitals.
 
 **Deploy em produção (Vercel):** [https://flash-cards-english-gamma.vercel.app/](https://flash-cards-english-gamma.vercel.app/)
 
@@ -125,3 +125,11 @@ Auditoria executada via Lighthouse sobre o build de produção ([https://flash-c
 ### Relatório Completo (PDF)
 
 O relatório completo gerado pelo Lighthouse está disponível em [docs/lighthouse-report.pdf](docs/lighthouse-report.pdf).
+
+
+### Integrantes
+
+Clovis Carmezini Junior - 371729\
+Carlos José de Oliveira - 375206\
+Gabriel Batista dos Santo - 372214\
+Rafael Pinheiro - 372292
