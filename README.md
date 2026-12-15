@@ -115,12 +115,12 @@ Auditoria executada via Lighthouse sobre o build de produção ([https://flash-c
 
 | Métrica | Valor Aferido | O que significa |
 | --- | --- | --- |
-| **FCP** (First Contentful Paint) | `0.8 s` | Tempo até o primeiro conteúdo (texto ou elemento visual) aparecer na tela. |
-| **LCP** (Largest Contentful Paint) | `0.8 s` | Tempo até o maior elemento visível na tela (cards/título) ser renderizado. |
-| **TBT** (Total Blocking Time) | `50 ms` | Tempo total em que a thread principal ficou bloqueada durante o carregamento (proxy de laboratório para **INP**). |
+| **FCP** (First Contentful Paint) | `0.9 s` | Tempo até o primeiro conteúdo (texto ou elemento visual) aparecer na tela. |
+| **LCP** (Largest Contentful Paint) | `0.9 s` | Tempo até o maior elemento visível na tela (cards/título) ser renderizado. |
+| **TBT** (Total Blocking Time) | `60 ms` | Tempo total em que a thread principal ficou bloqueada durante o carregamento (proxy de laboratório para **INP**). |
 | **CLS** (Cumulative Layout Shift) | `0` | Mede a estabilidade visual — quanto os elementos se deslocam inesperadamente durante o carregamento. |
-| **Speed Index** | `0.8 s` | Velocidade com que o conteúdo visível da página é preenchido progressivamente. |
-| **TTFB** (Time to First Byte) | `30 ms` | Tempo que o servidor leva para enviar o primeiro byte de resposta ao navegador. |
+| **Speed Index** | `0.9 s` | Velocidade com que o conteúdo visível da página é preenchido progressivamente. |
+| **TTFB** (Time to First Byte) | `10 ms` | Tempo que o servidor leva para enviar o primeiro byte de resposta ao navegador. |
 
 ### Relatório Completo (PDF)
 
