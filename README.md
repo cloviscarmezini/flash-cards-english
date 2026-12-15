@@ -2,6 +2,8 @@
 
 Aplicação web interativa de **flashcards em estilo Post-it** para estudo de vocabulário em inglês, desenvolvida como desafio de MBA com foco em simplicidade, boa experiência do usuário e performance em Web Vitals.
 
+**Deploy em produção (Vercel):** [https://flash-cards-english-gamma.vercel.app/](https://flash-cards-english-gamma.vercel.app/)
+
 ## Finalidade do Projeto
 
 Consumir uma API (BFF em Node.js integrado com OpenAI) que retorna palavras em inglês acompanhadas de descrição em português e caso de uso em inglês, transformando esse retorno em flashcards interativos que auxiliam na memorização e na prática de pronúncia.
@@ -98,17 +100,28 @@ USE_MOCK_WORDS=true npm run dev
 
 ## Métricas de Web Vitals (Lighthouse)
 
-> **Nota**: os valores abaixo são **mockados inicialmente** e serão atualizados com a aferição real pelo Lighthouse após o deploy em produção na Vercel.
+Auditoria executada via Lighthouse na URL de produção ([https://flash-cards-english-gamma.vercel.app/](https://flash-cards-english-gamma.vercel.app/)).
 
-| Métrica | Valor (Mockado) | Status | O que significa |
-| --- | --- | --- | --- |
-| **Performance Score** | `99 / 100` | Bom | Nota geral de velocidade e responsividade da página no Lighthouse. |
-| **LCP** (Largest Contentful Paint) | `1.1 s` | Bom (`≤ 2.5 s`) | Tempo até o maior elemento visível na tela (título/cards) ser renderizado. |
-| **INP** (Interaction to Next Paint) | `45 ms` | Bom (`≤ 200 ms`) | Latência entre uma interação do usuário (clique, teclado) e a resposta visual na tela. |
-| **CLS** (Cumulative Layout Shift) | `0.00` | Bom (`≤ 0.1`) | Mede a estabilidade visual — quanto os elementos se deslocam inesperadamente durante o carregamento. |
-| **FCP** (First Contentful Paint) | `0.6 s` | Bom (`≤ 1.8 s`) | Tempo até o primeiro conteúdo (texto ou elemento visual) aparecer na tela. |
-| **TTFB** (Time to First Byte) | `120 ms` | Bom (`≤ 800 ms`) | Tempo que o servidor leva para enviar o primeiro byte de resposta ao navegador. |
+### Pontuação Geral por Categoria
 
-### Print do Lighthouse
+| Categoria | Pontuação |
+| --- | --- |
+| **Performance** | `76 / 100` |
+| **Accessibility** | `96 / 100` |
+| **Best Practices** | `100 / 100` |
+| **SEO** | `100 / 100` |
 
-> *Espaço reservado para adicionar o print ou PDF gerado pelo Lighthouse após o deploy na Vercel.*
+### Core Web Vitals e Métricas de Carregamento
+
+| Métrica | Valor Aferido | O que significa |
+| --- | --- | --- |
+| **FCP** (First Contentful Paint) | `0.9 s` | Tempo até o primeiro conteúdo (texto ou elemento visual) aparecer na tela. |
+| **LCP** (Largest Contentful Paint) | `0.9 s` | Tempo até o maior elemento visível na tela (cards/título) ser renderizado. |
+| **TBT** (Total Blocking Time) | `1,180 ms` | Tempo total em que a thread principal ficou bloqueada durante o carregamento (proxy de laboratório para **INP**). |
+| **CLS** (Cumulative Layout Shift) | `0` | Mede a estabilidade visual — quanto os elementos se deslocam inesperadamente durante o carregamento. |
+| **Speed Index** | `2.4 s` | Velocidade com que o conteúdo visível da página é preenchido progressivamente. |
+| **TTFB** (Time to First Byte) | `20 ms` | Tempo que o servidor leva para enviar o primeiro byte de resposta ao navegador. |
+
+### Relatório Completo (PDF)
+
+O relatório completo gerado pelo Lighthouse está disponível em [docs/lighthouse-report.pdf](docs/lighthouse-report.pdf).
