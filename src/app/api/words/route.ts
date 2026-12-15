@@ -1,14 +1,18 @@
 import { Flashcard } from "@/types/flashcard";
 import { SEED_WORDS } from "@/data/seedWords";
 
-const DEFAULT_BFF_URL = "https://one1aojr-bff.onrender.com/ask";
-
 export async function GET() {
   if (process.env.USE_MOCK_WORDS === "true") {
     return Response.json(SEED_WORDS);
   }
 
-  const bffUrl = process.env.BFF_API_URL || DEFAULT_BFF_URL;
+  const bffUrl = process.env.BFF_API_URL;
+  if (!bffUrl) {
+    return Response.json(
+      { error: "Variável de ambiente BFF_API_URL não configurada" },
+      { status: 500 }
+    );
+  }
 
   try {
     const response = await fetch(bffUrl, {
