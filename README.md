@@ -10,7 +10,7 @@ Consumir uma API (BFF em Node.js integrado com OpenAI) que retorna palavras em i
 
 - **5 Flashcards por sessão**: layout responsivo em formato de Post-it com 5 cores clássicas (amarelo, rosa, azul, verde e lilás), alternando a ordem das cores a cada nova geração de palavras.
 - **Áudio em inglês (`Web Speech API`)**: botões dedicados ao lado da palavra (`word`) e do exemplo (`useCase`) para ouvir a pronúncia em `en-US`.
-- **Controle de velocidade da fala**: seletor rápido entre `0.25x`, `0.5x`, `0.75x`, `1x`, `1.25x` e `2x`.
+- **Controle de velocidade da fala**: seletor rápido entre **Lenta** (`0.25x`), **Natural** (`1.0x`) e **Rápida** (`2.0x`).
 - **Contador de repetições**: contabiliza quantas vezes a pronúncia de cada palavra foi reproduzida na sessão.
 - **Modo destaque**: ao selecionar um card, ele amplia e centraliza na tela com botões **Fechar** (`Esc`) e **Próximo card** (`→`).
 - **Estado "Visto / Dobrado" e "Desver"**: cards já visualizados ficam visualmente dobrados; clicar em **Desver** retorna o card à posição inicial.

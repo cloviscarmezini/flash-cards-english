@@ -9,12 +9,9 @@ import { FlashcardFocusModal } from "./FlashcardFocusModal";
 import { NewWordsModal } from "./NewWordsModal";
 
 const SPEECH_RATES = [
-  { label: "0.25x", value: 0.25 },
-  { label: "0.5x", value: 0.5 },
-  { label: "0.75x", value: 0.75 },
-  { label: "1x", value: 1 },
-  { label: "1.25x", value: 1.25 },
-  { label: "2x", value: 2 },
+  { label: "Lenta", value: 0.25 },
+  { label: "Natural", value: 1 },
+  { label: "Rápida", value: 2 },
 ] as const;
 
 async function fetchWords(): Promise<Flashcard[]> {
@@ -219,7 +216,7 @@ export function FlashcardDeck() {
             aria-label="Velocidade da fala"
           >
             <span className="px-2 text-xs font-medium text-slate-500">
-              Velocidade:
+              Velocidade da fala:
             </span>
             {SPEECH_RATES.map((option) => {
               const active = speechRate === option.value;

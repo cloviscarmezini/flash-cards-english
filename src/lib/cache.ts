@@ -35,7 +35,10 @@ export function loadFlashcardCache(): FlashcardSessionCache | null {
           ? parsed.wordPlayCounts
           : {},
       speechRate:
-        typeof parsed.speechRate === "number" ? parsed.speechRate : 1,
+        typeof parsed.speechRate === "number" &&
+        [0.25, 1, 2].includes(parsed.speechRate)
+          ? parsed.speechRate
+          : 1,
     };
   } catch {
     return null;
