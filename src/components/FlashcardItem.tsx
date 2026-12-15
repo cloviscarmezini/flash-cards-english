@@ -49,7 +49,6 @@ export function FlashcardItem({
       role="button"
       tabIndex={disabled ? -1 : 0}
       aria-disabled={disabled}
-      aria-label={`Selecionar flashcard ${card.word}`}
       className={`group relative flex flex-col justify-between overflow-hidden rounded-sm border p-5 pt-7 shadow-[0_6px_14px_rgba(15,23,42,0.10)] transition-all duration-300 focus:outline-none focus:ring-2 ${
         isVisited ? "rounded-br-[2.5rem]" : "rounded-br-2xl"
       } ${theme.cardBorder} ${theme.cardBg} ${theme.focusRing} ${tiltClass} ${
